@@ -1,6 +1,6 @@
 import express from "express";
 import { connectRedis } from "./redis";
-import { limiter } from "./middileware";
+import { limiter } from "./middleware";
 
 const app = express();
 app.use(express.json());
@@ -18,4 +18,7 @@ async function start() {
   app.listen(3000, () => console.log("Server running on :3000"));
 }
 
-start();
+start().catch((err) => {
+  console.error("Failed to start server:", err);
+  process.exit(1);
+});
