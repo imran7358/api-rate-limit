@@ -18,9 +18,6 @@ export async function rateLimit({ key, capacity, refillRate }: RateLimitConfig) 
     arguments: [capacity.toString(), refillRate.toString(), now.toString()],
   })) as Array<number>;
 
-    console.log('Lua eval result:', resultRaw);  // <--- Add this log
-
-
   if (!Array.isArray(resultRaw) || resultRaw.length !== 2) {
     throw new Error("Unexpected result from Lua script");
   }
@@ -28,8 +25,6 @@ export async function rateLimit({ key, capacity, refillRate }: RateLimitConfig) 
   const [allowedRaw, remainingRaw] = resultRaw;
   const allowed = Number(allowedRaw) === 1;
   const remaining = Math.floor(Number(remainingRaw));
-    console.log(`allowed: ${allowed}, remaining: ${remaining}`); // <--- And this log
-
 
   return { allowed, remaining };
 }

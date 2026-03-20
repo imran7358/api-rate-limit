@@ -24,7 +24,7 @@ if tokens >= 1 then
 end
 
 -- save updated state
-redis.call("HMSET", KEYS[1], "tokens", tokens, "ts", now)
+redis.call("HSET", KEYS[1], "tokens", tokens, "ts", now)
 
 -- set TTL to 2 * time to refill full bucket
 local ttl = math.ceil(capacity / refill_rate * 2)
